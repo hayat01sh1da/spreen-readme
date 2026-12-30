@@ -25,3 +25,4 @@ jobs:
       - uses: rubygems/release-gem@v1
         with:
           working-directory: ./RubyGem
+          owner: ${{ vars.RUBYGEMS_OWNER_ID }} # RubyGems requires it for the first release of a new gem
