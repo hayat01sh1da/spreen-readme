@@ -1,0 +1,62 @@
+# Generated from lib/spreen_readme/repository.rb with RBS::Inline
+
+module SpreenReadme
+  # The repository the READMEs describe.
+  class Repository
+    SKIPPED: Array[String]
+
+    attr_reader root: String
+
+    # @rbs path: String
+    # @rbs return: void
+    def initialize: (?String path) -> void
+
+    # Tracked files plus the ones not committed yet; .gitignore is honoured.
+    # @rbs return: Array[String]
+    def files: () -> Array[String]
+
+    # @rbs path: String
+    # @rbs return: bool
+    def file?: (String path) -> bool
+
+    # The text of a file with `\n` line endings, empty when it is missing.
+    # @rbs path: String
+    # @rbs return: String
+    def read: (String path) -> String
+
+    # @rbs path: String
+    # @rbs return: String
+    def raw: (String path) -> String
+
+    # @rbs path: String
+    # @rbs content: String
+    # @rbs return: void
+    def write: (String path, String content) -> void
+
+    # `owner/name` on GitHub, empty when the remote is somewhere else.
+    # @rbs return: String
+    def slug: () -> String
+
+    # @rbs return: String
+    def name: () -> String
+
+    # The newest release tag, empty when there is none.
+    # @rbs return: String
+    def tag: () -> String
+
+    # The directories that hold a file with one of these names, `.` for the
+    # root.
+    # @rbs pattern: Regexp
+    # @rbs return: Array[String]
+    def directories_with: (Regexp pattern) -> Array[String]
+
+    private
+
+    # @rbs return: String
+    def remote: () -> String
+
+    # @rbs *arguments: String
+    # @rbs return: String
+    def git: (*String) -> String
+  end
+end

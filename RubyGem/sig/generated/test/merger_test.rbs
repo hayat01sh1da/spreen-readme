@@ -1,0 +1,18 @@
+# Generated from test/merger_test.rb with RBS::Inline
+
+class MergerTest < RepositoryTest
+  RENDERED: ::String
+
+  def test_only_facts_change: () -> untyped
+
+  def test_a_placeholder_gives_way_to_the_answer: () -> untyped
+
+  def test_missing_sections_are_added_on_request: () -> untyped
+
+  private
+
+  # @rbs text: String
+  # @rbs add: bool
+  # @rbs return: String
+  def merge: (String text, add: bool) -> String
+end

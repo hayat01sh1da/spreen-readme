@@ -2,12 +2,9 @@
 # rbs_inline: enabled
 
 require 'optparse'
-require_relative 'version'
-require_relative 'application'
 
 module SpreenReadme
-  # Command line interface behind the `readme-update` executable:
-  # `readme-update [--path DIR]`.
+  # Command line interface behind the `readme-update` executable.
   class CLI
     # @rbs argv: Array[String]
     # @rbs return: Integer
@@ -18,16 +15,18 @@ module SpreenReadme
     # @rbs argv: Array[String]
     # @rbs return: void
     def initialize(argv)
-      @argv   = argv.dup
-      @path   = '.'
-      @action = :update_readme
+      @argv    = argv.dup
+      @options = {} #: Hash[Symbol, untyped]
+      @action  = :update_readmes
     end
 
     # @rbs return: Integer
     def run
       parser.parse!(argv)
+      raise Error, "Unexpected arguments: #{argv.join(' ')}" unless argv.empty?
+
       __send__(action)
-    rescue OptionParser::ParseError => e
+    rescue Error, SystemCallError, OptionParser::ParseError => e
       warn e.message
       1
     end
@@ -35,12 +34,37 @@ module SpreenReadme
     private
 
     attr_reader :argv #: Array[String]
-    attr_reader :path #: String
+    attr_reader :options #: Hash[Symbol, untyped]
     attr_reader :action #: Symbol
 
     # @rbs return: Integer
-    def update_readme
-      Application.run(path:)
+    def update_readmes
+      application = Application.new(**options)
+      application.run
+      report(application)
+      write_outputs(changed: application.changed?, placeholders: application.placeholders.values.sum)
+      options[:check] && application.changed? ? 1 : 0
+    end
+
+    # @rbs application: Application
+    # @rbs return: void
+    def report(application)
+      created, updated = options[:check] ? ['Missing', 'Out of date'] : %w[Created Updated]
+      application.created.each { |path| puts "#{created}: #{path}" }
+      application.updated.each { |path| puts "#{updated}: #{path}" }
+      puts 'Every README is up to date.' unless application.changed?
+      application.notices.each { |notice| puts "Note: #{notice}" }
+      application.placeholders.each { |path, count| puts "To fill in: #{path} (#{count} TODO)" }
+    end
+
+    # Step outputs for the workflow that runs the command.
+    # @rbs **outputs: untyped
+    # @rbs return: void
+    def write_outputs(**outputs)
+      path = ENV.fetch('GITHUB_OUTPUT', '')
+      return if path.empty?
+
+      File.write(path, outputs.map { |key, value| "#{key}=#{value}\n" }.join, mode: 'a')
     end
 
     # @rbs return: Integer
@@ -58,7 +82,15 @@ module SpreenReadme
     # @rbs return: OptionParser
     def parser
       @parser ||= OptionParser.new('Usage: readme-update [options]') do |opt|
-        opt.on('--path DIR', 'Repository whose README.md is updated (default: .)') { |value| @path = value }
+        opt.on('--path DIR', 'Repository to update (default: .)') { |value| options[:path] = value }
+        opt.on('--template PATH', 'Template of the README at the root') { |value| options[:template] = value }
+        opt.on('--directory-template PATH', 'Template of the READMEs of the language directories') do |value|
+          options[:directory_template] = value
+        end
+        opt.on('--root-only', 'Leave the READMEs of the language directories alone') { options[:root_only] = true }
+        opt.on('--check', 'Change nothing; exit with 1 when a README is missing or out of date') do
+          options[:check] = true
+        end
         opt.on('--version', 'Print the version') { @action = :print_version }
         opt.on('-h', '--help', 'Print this help') { @action = :print_help }
       end

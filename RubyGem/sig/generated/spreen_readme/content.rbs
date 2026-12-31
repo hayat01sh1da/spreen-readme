@@ -1,0 +1,59 @@
+# Generated from lib/spreen_readme/content.rb with RBS::Inline
+
+module SpreenReadme
+  # The values of the template variables. An empty value means that the part
+  # does not apply; a missing one is a placeholder.
+  class Content
+    # @rbs repository: Repository
+    # @rbs projects: Array[Project]
+    # @rbs return: void
+    def initialize: (Repository repository, Array[Project] projects) -> void
+
+    # @rbs return: Hash[String, String]
+    def root: () -> Hash[String, String]
+
+    # @rbs project: Project
+    # @rbs return: Hash[String, String]
+    def directory: (Project project) -> Hash[String, String]
+
+    private
+
+    attr_reader repository: Repository
+
+    attr_reader projects: Array[Project]
+
+    # @rbs return: Hash[String, String]
+    def common: () -> Hash[String, String]
+
+    # @rbs project: Project
+    # @rbs return: Hash[String, String]
+    def project: (Project project) -> Hash[String, String]
+
+    # @rbs project: Project
+    # @rbs return: String
+    def installation: (Project project) -> String
+
+    # @rbs return: Array[Ecosystem::Base]
+    def published: () -> Array[Ecosystem::Base]
+
+    # @rbs return: Array[String]
+    def command_names: () -> Array[String]
+
+    # @rbs return: String
+    def packages: () -> String
+
+    # @rbs return: String
+    def quickstart: () -> String
+
+    # @rbs return: String
+    def commands: () -> String
+
+    # @rbs return: String
+    def development: () -> String
+
+    # @rbs commands: Array[String]
+    # @rbs missing: String
+    # @rbs return: String
+    def shell: (Array[String] commands, ?String missing) -> String
+  end
+end

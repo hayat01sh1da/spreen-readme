@@ -1,0 +1,20 @@
+# Generated from test/badges_test.rb with RBS::Inline
+
+class BadgesTest < RepositoryTest
+  # @rbs name: String
+  # @rbs return: String
+  def badge: (String name) -> String
+
+  def test_dead_badges_go_and_missing_ones_come: () -> untyped
+
+  def test_a_readme_without_badges_stays_without: () -> untyped
+
+  def test_badges_that_name_the_file_are_recognised: () -> untyped
+
+  def test_release_workflows_get_no_badge: () -> untyped
+
+  private
+
+  # @rbs return: [String, Array[String]]
+  def refresh: () -> [ String, Array[String] ]
+end

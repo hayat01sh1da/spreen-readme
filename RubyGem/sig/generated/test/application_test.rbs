@@ -1,15 +1,29 @@
 # Generated from test/application_test.rb with RBS::Inline
 
-class ApplicationTest < Minitest::Test
-  def setup: () -> untyped
+class ApplicationTest < RepositoryTest
+  CREATED: ::String
 
-  def test_run_succeeds: () -> untyped
+  def test_missing_readmes_are_created: () -> untyped
 
-  def test_run_announces_the_target_readme: () -> untyped
+  def test_directory_readmes_only_have_the_sections_that_apply: () -> untyped
 
-  def test_run_defaults_to_the_current_directory: () -> untyped
+  def test_an_empty_repository_gets_placeholders: () -> untyped
 
-  private
+  def test_a_second_run_changes_nothing: () -> untyped
 
-  attr_reader io: untyped
+  def test_only_facts_change_in_an_existing_readme: () -> untyped
+
+  def test_a_placeholder_is_filled_once_the_answer_is_known: () -> untyped
+
+  def test_windows_line_endings_are_kept: () -> untyped
+
+  def test_a_directory_below_a_documented_one_is_left_alone: () -> untyped
+
+  def test_check_changes_nothing: () -> untyped
+
+  def test_root_only: () -> untyped
+
+  def test_a_project_at_the_root_has_one_readme: () -> untyped
+
+  def test_a_removed_badge_is_reported: () -> untyped
 end

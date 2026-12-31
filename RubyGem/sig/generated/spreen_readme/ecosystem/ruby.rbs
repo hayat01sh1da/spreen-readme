@@ -1,0 +1,74 @@
+# Generated from lib/spreen_readme/ecosystem/ruby.rb with RBS::Inline
+
+module SpreenReadme
+  module Ecosystem
+    # Gems and other Ruby projects.
+    class Ruby < Base
+      MANIFEST: ::Regexp
+
+      # @rbs return: String
+      def language: () -> String
+
+      # @rbs return: Array[String]
+      def environment: () -> Array[String]
+
+      # @rbs return: String
+      def kind: () -> String
+
+      # @rbs return: String
+      def package: () -> String
+
+      # @rbs return: String
+      def description: () -> String
+
+      # @rbs return: Array[String]
+      def commands: () -> Array[String]
+
+      # @rbs return: Array[String]
+      def install: () -> Array[String]
+
+      # @rbs return: Array[String]
+      def setup: () -> Array[String]
+
+      # @rbs return: Array[String]
+      def run: () -> Array[String]
+
+      # @rbs return: Array[String]
+      def test: () -> Array[String]
+
+      # @rbs return: Array[String]
+      def lint: () -> Array[String]
+
+      # @rbs return: Array[String]
+      def types: () -> Array[String]
+
+      # @rbs return: Array[String]
+      def build: () -> Array[String]
+
+      # @rbs return: Array[[Regexp, String]]
+      def artifacts: () -> Array[[ Regexp, String ]]
+
+      private
+
+      # @rbs return: String
+      def gemspec_path: () -> String
+
+      # @rbs return: String
+      def gemspec: () -> String
+
+      # @rbs name: String
+      # @rbs return: String
+      def field: (String name) -> String
+
+      # @rbs return: String
+      def version: () -> String
+
+      # @rbs return: bool
+      def rails?: () -> bool
+
+      # @rbs name: String
+      # @rbs return: bool
+      def gem?: (String name) -> bool
+    end
+  end
+end

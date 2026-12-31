@@ -1,0 +1,29 @@
+# Generated from lib/spreen_readme/placeholder.rb with RBS::Inline
+
+module SpreenReadme
+  # Stands in for what the repository does not say about itself.
+  module Placeholder
+    START: ::String
+
+    STOP: ::Regexp
+
+    # @rbs what: String
+    # @rbs return: String
+    def self?.for: (String what) -> String
+
+    # @rbs text: String
+    # @rbs return: Array[String]
+    def self?.list: (String text) -> Array[String]
+
+    # Whether the text holds nothing but placeholders.
+    # @rbs text: String
+    # @rbs return: bool
+    def self?.only?: (String text) -> bool
+
+    # The text around the placeholders, and the placeholders. A placeholder
+    # ends on the line it starts on.
+    # @rbs text: String
+    # @rbs return: [String, Array[String]]
+    def self?.split: (String text) -> [ String, Array[String] ]
+  end
+end

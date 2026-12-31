@@ -1,0 +1,76 @@
+# Generated from lib/spreen_readme/ecosystem/python.rb with RBS::Inline
+
+module SpreenReadme
+  module Ecosystem
+    # Python libraries and other Python projects.
+    class Python < Base
+      MANIFEST: ::Regexp
+
+      # @rbs return: String
+      def language: () -> String
+
+      # @rbs return: Array[String]
+      def environment: () -> Array[String]
+
+      # @rbs return: String
+      def kind: () -> String
+
+      # @rbs return: String
+      def package: () -> String
+
+      # @rbs return: String
+      def description: () -> String
+
+      # @rbs return: Array[String]
+      def commands: () -> Array[String]
+
+      # @rbs return: Array[String]
+      def install: () -> Array[String]
+
+      # @rbs return: Array[String]
+      def setup: () -> Array[String]
+
+      # @rbs return: Array[String]
+      def run: () -> Array[String]
+
+      # @rbs return: Array[String]
+      def test: () -> Array[String]
+
+      # @rbs return: Array[String]
+      def lint: () -> Array[String]
+
+      # @rbs return: Array[String]
+      def types: () -> Array[String]
+
+      # @rbs return: Array[String]
+      def build: () -> Array[String]
+
+      # @rbs return: Array[[Regexp, String]]
+      def artifacts: () -> Array[[ Regexp, String ]]
+
+      private
+
+      # @rbs return: String
+      def project: () -> String
+
+      # The lines of one TOML table.
+      # @rbs name: String
+      # @rbs return: String
+      def table: (String name) -> String
+
+      # @rbs name: String
+      # @rbs return: String
+      def field: (String name) -> String
+
+      # @rbs return: String
+      def version: () -> String
+
+      # @rbs return: String
+      def wheel: () -> String
+
+      # @rbs name: String
+      # @rbs return: bool
+      def library?: (String name) -> bool
+    end
+  end
+end

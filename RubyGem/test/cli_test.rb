@@ -1,41 +1,37 @@
 # frozen_string_literal: true
 # rbs_inline: enabled
 
-require 'minitest/autorun'
-require_relative '../lib/spreen_readme'
+require_relative 'test_helper'
 
-class CLITest < Minitest::Test
-  def test_start_updates_the_readme
-    status = nil
-    capture_io { status = SpreenReadme::CLI.start([]) }
-
-    assert_equal(0, status)
-  end
-
+class CLITest < RepositoryTest
   def test_start_prints_the_version
-    out, = capture_io { SpreenReadme::CLI.start(['--version']) }
-
-    assert_equal("#{SpreenReadme::VERSION}\n", out)
+    assert_equal("#{SpreenReadme::VERSION}\n", readme_update('--version').first)
   end
 
   def test_start_prints_the_help
-    out, = capture_io { SpreenReadme::CLI.start(['--help']) }
-
-    assert_includes(out, 'Usage: readme-update [options]')
-    assert_includes(out, '--path DIR')
-  end
-
-  def test_start_honours_the_path_option
-    out, = capture_io { SpreenReadme::CLI.start(['--path', 'docs']) }
-
-    assert_includes(out, File.absolute_path(File.join('docs', 'README.md')))
+    assert_includes(readme_update('--help').first, 'Usage: readme-update [options]')
   end
 
   def test_start_rejects_an_unknown_option
-    status = nil
-    _, err = capture_io { status = SpreenReadme::CLI.start(['--nope']) }
+    _, err, status = readme_update('--nope')
 
     assert_equal(1, status)
     assert_includes(err, 'invalid option: --nope')
+  end
+
+  def test_start_outside_a_repository
+    Dir.mktmpdir do |directory|
+      _, err, status = readme_update('--path', directory)
+
+      assert_equal(1, status)
+      assert_includes(err, 'not a git repository')
+    end
+  end
+
+  def test_start_writes_step_outputs
+    ENV['GITHUB_OUTPUT'] = File.join(root, '.git', 'output')
+    readme_update
+
+    assert_equal("changed=true\nplaceholders=3\n", read('.git/output'))
   end
 end

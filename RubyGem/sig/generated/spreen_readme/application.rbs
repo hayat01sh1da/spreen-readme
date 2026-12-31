@@ -1,32 +1,83 @@
 # Generated from lib/spreen_readme/application.rb with RBS::Inline
 
 module SpreenReadme
-  # Updates the README.md of a repository.
-  #
-  # The packaging around it is complete; the update logic itself is still to
-  # be written, so `run` currently reports the target and succeeds without
-  # touching anything.
+  # Creates and updates the README at the root of a repository and the ones
+  # of its language and framework directories.
   class Application
-    # @rbs path: String
-    # @rbs io: IO
-    # @rbs return: Integer
-    def self.run: (?path: String, ?io: IO) -> Integer
+    README: ::Regexp
+
+    attr_reader created: Array[String]
+
+    attr_reader updated: Array[String]
+
+    attr_reader notices: Array[String]
+
+    attr_reader placeholders: Hash[String, Integer]
 
     # @rbs path: String
-    # @rbs io: IO
+    # @rbs template: String?
+    # @rbs directory_template: String?
+    # @rbs root_only: bool
+    # @rbs return: Application
+    def self.run: (?path: String, ?template: String?, ?directory_template: String?, ?root_only: bool) -> Application
+
+    # Template paths are relative to the current directory.
+    # @rbs path: String
+    # @rbs template: String?
+    # @rbs directory_template: String?
+    # @rbs root_only: bool
+    # @rbs check: bool
     # @rbs return: void
-    def initialize: (?path: String, ?io: IO) -> void
+    def initialize: (?path: String, ?template: String?, ?directory_template: String?, ?root_only: bool, ?check: bool) -> void
 
-    # @rbs return: Integer
-    def run: () -> Integer
+    # @rbs return: void
+    def run: () -> void
+
+    # @rbs return: bool
+    def changed?: () -> bool
 
     private
 
-    attr_reader path: String
+    attr_reader repository: Repository
 
-    attr_reader io: IO
+    # @rbs return: Array[Project]
+    def projects: () -> Array[Project]
 
+    # @rbs return: Content
+    def content: () -> Content
+
+    # A directory without a README is left alone when the README of a directory
+    # above it, other than the root, already speaks for it.
+    # @rbs directory: String
+    # @rbs return: bool
+    def covered?: (String directory) -> bool
+
+    # @rbs path: String?
+    # @rbs return: String?
+    def load: (String? path) -> String?
+
+    # @rbs directory: String
+    # @rbs template: String?
+    # @rbs default: String
+    # @rbs values: Hash[String, String]
+    # @rbs ecosystems: Array[Ecosystem::Base]
+    # @rbs return: void
+    def process: (String directory, String? template, String default, Hash[String, String] values, Array[Ecosystem::Base] ecosystems) -> void
+
+    # @rbs directory: String
     # @rbs return: String
-    def readme_path: () -> String
+    def readme_in: (String directory) -> String
+
+    # @rbs path: String
+    # @rbs text: String
+    # @rbs return: String
+    def badges: (String path, String text) -> String
+
+    # Files that use Windows line endings keep them.
+    # @rbs path: String
+    # @rbs current: String
+    # @rbs result: String
+    # @rbs return: void
+    def save: (String path, String current, String result) -> void
   end
 end

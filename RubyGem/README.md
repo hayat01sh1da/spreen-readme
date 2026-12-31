@@ -22,65 +22,48 @@ $ bundle lock --add-checksums
 ## 3. Execution
 
 ```command
-$ readme-update --path .
-Target README is /home/hayat01sh1da/workspace/your-repo/README.md
+$ readme-update --path path/to/your-repo
+Created: README.md
+Updated: RubyGem/README.md
+To fill in: README.md (3 TODO)
 ```
 
-With no arguments, `readme-update` targets the `README.md` of the current directory (`--path` defaults to `.`).
+|Option |Description |
+|:-|:-|
+|`--path DIR` |Repository to update (default: `.`) |
+|`--template PATH` |Template of the README at the root |
+|`--directory-template PATH` |Template of the READMEs of the language directories |
+|`--root-only` |Leave the READMEs of the language directories alone |
+|`--check` |Change nothing; exit with 1 when a README is missing or out of date |
 
 As a library:
 
 ```ruby
 require 'spreen_readme' # or require 'spreen-readme'
 
-SpreenReadme::Application.run(path: '.')
-
-# The progress log goes to stdout by default; pass any IO to capture it.
-require 'stringio'
-io = StringIO.new
-SpreenReadme::Application.run(path: '.', io:)
-io.string # => "Target README is /home/hayat01sh1da/workspace/your-repo/README.md\n"
+application = SpreenReadme::Application.run(path: '.')
+application.created      # => ["README.md"]
+application.updated      # => ["RubyGem/README.md"]
+application.placeholders # => {"README.md" => 3}
 ```
-
-> [!NOTE]
-> The README-updating logic itself is still to be written: `Application#run` reports the target and returns `0` without touching the file.
 
 ## 4. Unit Test
 
 ```command
 $ bundle exec rake
-Run options: --seed 47581
-
-# Running:
-
-........
-
-Finished in 0.002408s, 3322.9354 runs/s, 6645.8708 assertions/s.
-
-8 runs, 16 assertions, 0 failures, 0 errors, 0 skips
 ```
 
 ## 5. Static Code Analysis
 
 ```command
 $ bundle exec rubocop
-Inspecting 12 files
-............
-
-12 files inspected, no offenses detected
 ```
 
 ## 6. Type Checks
 
 ```command
-$ bundle exec rbs-inline --output sig/generated/ lib test
-🎉 Generated 7 RBS files under sig/generated
+$ bundle exec rbs-inline --output sig/generated/ .
 $ bundle exec steep check
-# Type checking files:
-
-..............
-
-No type error detected. 🫖
 ```
 
 ## 7. Build & Release
