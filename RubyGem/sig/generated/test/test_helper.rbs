@@ -1,0 +1,35 @@
+# Generated from test/test_helper.rb with RBS::Inline
+
+# A throwaway git repository per test.
+class RepositoryTest < Minitest::Test
+  GEMSPEC: ::String
+
+  GEM: Hash[String, String]
+
+  def setup: () -> untyped
+
+  def teardown: () -> untyped
+
+  private
+
+  attr_reader root: String
+
+  # @rbs return: SpreenReadme::Repository
+  def repository: () -> SpreenReadme::Repository
+
+  # @rbs files: Hash[String, String]
+  # @rbs return: void
+  def write: (Hash[String, String] files) -> void
+
+  # @rbs path: String
+  # @rbs return: String
+  def read: (?String path) -> String
+
+  # @rbs *argv: String
+  # @rbs return: untyped
+  def readme_update: (*String argv) -> untyped
+
+  # @rbs *arguments: String
+  # @rbs return: void
+  def git: (*String) -> void
+end

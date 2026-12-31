@@ -1,0 +1,7 @@
+# Generated from lib/spreen_readme/error.rb with RBS::Inline
+
+module SpreenReadme
+  # A failure the CLI reports as one line instead of a backtrace.
+  class Error < StandardError
+  end
+end
