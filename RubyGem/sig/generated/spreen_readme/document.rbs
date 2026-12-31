@@ -1,0 +1,85 @@
+# Generated from lib/spreen_readme/document.rb with RBS::Inline
+
+module SpreenReadme
+  # A README split at its `##` headings.
+  class Document
+    class Section < Struct[untyped]
+      attr_accessor heading(): untyped
+
+      attr_accessor body(): untyped
+
+      def self.new: (?untyped heading, ?untyped body) -> instance
+                  | (?heading: untyped, ?body: untyped) -> instance
+    end
+
+    NUMBER: ::Regexp
+
+    # Headings that serve the same purpose, so that a section is not added
+    # to a README that has it under another name.
+    ALIASES: Hash[String, Array[String]]
+
+    attr_accessor preamble: String
+
+    attr_reader sections: Array[untyped]
+
+    # @rbs text: String
+    # @rbs return: Document
+    def self.parse: (String text) -> Document
+
+    # @rbs line: String
+    # @rbs comment: bool
+    # @rbs return: bool
+    def self.open_comment?: (String line, bool comment) -> bool
+
+    # @rbs preamble: String
+    # @rbs sections: Array[untyped]
+    # @rbs return: void
+    def initialize: (String preamble, Array[untyped] sections) -> void
+
+    # @rbs return: String
+    def to_s: () -> String
+
+    # A heading without its number, in lower case.
+    # @rbs heading: String
+    # @rbs return: String
+    def self.key: (String heading) -> String
+
+    # The section with this heading, or else one with the same purpose.
+    # @rbs heading: String
+    # @rbs return: untyped
+    def find: (String heading) -> untyped
+
+    # @rbs return: bool
+    def numbered?: () -> bool
+
+    # Numbers the headings from 1, or takes the numbers away, and keeps the
+    # links to them intact.
+    # @rbs numbered: bool
+    # @rbs return: void
+    def renumber: (bool numbered) -> void
+
+    private
+
+    # @rbs line: String
+    # @rbs index: Integer
+    # @rbs numbered: bool
+    # @rbs moved: Hash[String, String]
+    # @rbs return: String
+    def subheading: (String line, Integer index, bool numbered, Hash[String, String] moved) -> String
+
+    # @rbs moved: Hash[String, String]
+    # @rbs return: void
+    def relink: (Hash[String, String] moved) -> void
+
+    # A subheading is known by its number only, so its title is kept.
+    # @rbs id: String
+    # @rbs changed: Hash[String, String]
+    # @rbs return: String
+    def target: (String id, Hash[String, String] changed) -> String
+
+    # The id GitHub gives a heading.
+    # @rbs heading: String
+    # @rbs return: String
+    def anchor: (String heading) -> String
+  end
+end
