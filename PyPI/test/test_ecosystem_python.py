@@ -33,3 +33,19 @@ def test_requirements_alone_are_no_package(project: Project) -> None:
 
     assert python.package() == ''
     assert python.setup() == ['pip install -r requirements.txt']
+
+
+def test_django_brings_its_own_commands(project: Project) -> None:
+    project.write({'requirements.txt': 'Django\n', 'manage.py': ''})
+    python = Python(Repository(str(project.root)), '.')
+
+    assert python.run() == ['python manage.py runserver']
+    assert python.test() == ['python manage.py test']
+
+
+def test_django_with_pytest(project: Project) -> None:
+    project.write({'requirements.txt': 'Django\npytest\n', 'manage.py': ''})
+    python = Python(Repository(str(project.root)), '.')
+
+    assert python.run() == ['python manage.py runserver']
+    assert python.test() == ['pytest']

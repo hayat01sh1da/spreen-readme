@@ -29,4 +29,18 @@ class EcosystemPythonTest < RepositoryTest
 
     assert_equal(['', ['pip install -r requirements.txt']], [python.package, python.setup])
   end
+
+  def test_django_brings_its_own_commands
+    write('requirements.txt' => "Django\n", 'manage.py' => '')
+    python = SpreenReadme::Ecosystem::Python.new(repository, '.')
+
+    assert_equal([['python manage.py runserver'], ['python manage.py test']], [python.run, python.test])
+  end
+
+  def test_django_with_pytest
+    write('requirements.txt' => "Django\npytest\n", 'manage.py' => '')
+    python = SpreenReadme::Ecosystem::Python.new(repository, '.')
+
+    assert_equal([['python manage.py runserver'], ['pytest']], [python.run, python.test])
+  end
 end

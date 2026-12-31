@@ -6,4 +6,8 @@ class EcosystemPythonTest < RepositoryTest
   def test_the_project_file_describes_the_package: () -> untyped
 
   def test_requirements_alone_are_no_package: () -> untyped
+
+  def test_django_brings_its_own_commands: () -> untyped
+
+  def test_django_with_pytest: () -> untyped
 end
