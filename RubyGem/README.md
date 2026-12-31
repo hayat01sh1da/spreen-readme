@@ -1,6 +1,6 @@
 ## 1. Environment
 
-- Ruby 4.1.0
+- Ruby 3.4.0
 - Gemfile 4.1.0.beta1
 - Bundler 4.1.0.beta1
 

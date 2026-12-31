@@ -1,0 +1,44 @@
+name: Trial - Actions
+
+on:
+  push:
+    branches:
+      - hayat01sh1da/trial/run-released-actions
+
+permissions: {}
+
+jobs:
+  pr-from-branch:
+    timeout-minutes: 5
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: open
+        uses: hayat01sh1da/pr-from-branch-action@v0.1.0
+      - env:
+          RESULT: ${{ toJSON(steps.open.outputs) }}
+        run: echo "$RESULT"
+
+  readme-update:
+    timeout-minutes: 5
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+      - id: update
+        uses: hayat01sh1da/readme-update-action@v0.1.0
+        with:
+          pull-request: 'true'
+          title-prefix: '[Trial] '
+          branch: docs/trial-update-readme
+          assignees: ${{ github.repository_owner }}
+      - env:
+          RESULT: ${{ toJSON(steps.update.outputs) }}
+        run: echo "$RESULT"
