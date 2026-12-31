@@ -20,46 +20,37 @@ $ pip install -r requirements.txt
 ## 3. Execution
 
 ```command
-$ readme-update --path .
-Target README is /home/hayat01sh1da/workspace/your-repo/README.md
+$ readme-update --path path/to/your-repo
+Created: README.md
+Updated: RubyGem/README.md
+To fill in: README.md (3 TODO)
 ```
 
-With no arguments, `readme-update` targets the `README.md` of the current directory (`--path` defaults to `.`).
+|Option |Description |
+|:-|:-|
+|`--path DIR` |Repository to update (default: `.`) |
+|`--template PATH` |Template of the README at the root |
+|`--directory-template PATH` |Template of the READMEs of the language directories |
+|`--root-only` |Leave the READMEs of the language directories alone |
+|`--check` |Change nothing; exit with 1 when a README is missing or out of date |
 
 As a library:
 
 ```python
 from spreen_readme import Application
 
-Application.run(path='.')
-
-# The progress log goes to stdout by default; pass any text stream to capture it.
-import io
-stream = io.StringIO()
-Application.run(path='.', io=stream)
-stream.getvalue()  # => 'Target README is /home/hayat01sh1da/workspace/your-repo/README.md\n'
+application = Application.run(path='.')
+application.created       # => ['README.md']
+application.updated       # => ['RubyGem/README.md']
+application.placeholders  # => {'README.md': 3}
 ```
 
 The package ships `py.typed`.
-
-> [!NOTE]
-> The README-updating logic itself is still to be written: `Application.run` reports the target and returns `0` without touching the file.
 
 ## 4. Unit Test
 
 ```command
 $ pytest
-============================= test session starts ==============================
-platform linux -- Python 3.15.3, pytest-9.1.1, pluggy-1.6.0
-rootdir: spreen-readme/PyPI
-configfile: pyproject.toml
-testpaths: test
-collected 8 items
-
-test/test_application.py ...                                             [ 37%]
-test/test_cli.py .....                                                   [100%]
-
-============================== 8 passed in 0.32s ===============================
 ```
 
 ## 5. Static Code Analysis
@@ -74,7 +65,6 @@ $ autopep8 --in-place --aggressive --aggressive --recursive .
 
 ```command
 $ mypy .
-Success: no issues found in 6 source files
 ```
 
 ## 7. Build & Release
