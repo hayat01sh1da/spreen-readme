@@ -1,3 +1,4 @@
+[![Actions Status: CI - npm](https://github.com/hayat01sh1da/spreen-readme/workflows/CI%20-%20npm/badge.svg)](https://github.com/hayat01sh1da/spreen-readme/actions?query=workflow%3A%22CI%20-%20npm%22)
 [![Actions Status: CI - PyPI](https://github.com/hayat01sh1da/spreen-readme/workflows/CI%20-%20PyPI/badge.svg)](https://github.com/hayat01sh1da/spreen-readme/actions?query=workflow%3A%22CI%20-%20PyPI%22)
 [![Actions Status: CI - RubyGem](https://github.com/hayat01sh1da/spreen-readme/workflows/CI%20-%20RubyGem/badge.svg)](https://github.com/hayat01sh1da/spreen-readme/actions?query=workflow%3A%22CI%20-%20RubyGem%22)
 [![Actions Status: CodeQL](https://github.com/hayat01sh1da/spreen-readme/workflows/CodeQL/badge.svg)](https://github.com/hayat01sh1da/spreen-readme/actions?query=workflow%3A%22CodeQL%22)
@@ -14,7 +15,7 @@
 ## 1. Overview
 
 **spreen-readme** — the falcon's stoop, then the preen — creates the READMEs a repository is missing and keeps the facts in them current.  
-It ships as a RubyGems gem and a PyPI library, both installing the same `readme-update` CLI.
+It ships as a RubyGems gem, a PyPI library and an npm package, all installing the same `readme-update` CLI.
 
 The icon tells the story: the origami falcon (隼 /hayabusa/) mid-stoop across the ink-blue stone, a stale README page drifting out of date ahead of its dive and its lines left flush and in order in the wake — the documentation, settled.  
 The full legend behind the `spreen` name is told in [spreen-wiki's README](https://github.com/hayat01sh1da/spreen-wiki#1-origin-of-the-name).
@@ -30,7 +31,7 @@ Part of the `spreen-*` toolchain ([spreen-wiki](https://github.com/hayat01sh1da/
 
 ## 2. Installation
 
-Install from either ecosystem — the CLI is identical:
+Install from any of the three ecosystems — the CLI is identical:
 
 ```command
 $ gem install spreen-readme
@@ -41,6 +42,10 @@ $ pipx install spreen-readme
 ```
 
 (`pip install spreen-readme` works too if you prefer managing the environment yourself.)
+
+```command
+$ npm install --global spreen-readme
+```
 
 ## 3. Usage
 
@@ -54,7 +59,7 @@ $ readme-update [options]
 - `--check` changes nothing and exits with 1 when a README is missing or out of date.
 - `--version` prints the version; `--help` prints the usage.
 
-Both packages also expose the logic as a library — see the per-language READMEs below.
+All packages also expose the logic as a library — see the per-language READMEs below.
 
 ## 4. What It Writes
 
@@ -101,7 +106,7 @@ Any other variable becomes a placeholder.
 
 ### 4-4. Supported Frameworks
 
-Both packages recognise these frameworks and write their commands into new READMEs and templates:
+All packages recognise these frameworks and write their commands into new READMEs and templates:
 
 |Language |Framework |Recognised by |Execution |Tests |
 |:-|:-|:-|:-|:-|
@@ -120,3 +125,4 @@ With any other framework, such as Sinatra or Flask, the project is treated as pl
 - Common environment: WSL (Ubuntu 25.10)
 - [Ruby README](./RubyGem/README.md) / [Ruby sources](./RubyGem/)
 - [Python README](./PyPI/README.md) / [Python sources](./PyPI/)
+- [Node.js README](./npm/README.md) / [Node.js sources](./npm/)
