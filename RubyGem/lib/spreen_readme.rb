@@ -5,6 +5,8 @@ require_relative 'spreen_readme/version'
 require_relative 'spreen_readme/error'
 require_relative 'spreen_readme/placeholder'
 require_relative 'spreen_readme/repository'
+require_relative 'spreen_readme/ecosystem/base'
+require_relative 'spreen_readme/ecosystem/ruby'
 require_relative 'spreen_readme/application'
 require_relative 'spreen_readme/cli'
 

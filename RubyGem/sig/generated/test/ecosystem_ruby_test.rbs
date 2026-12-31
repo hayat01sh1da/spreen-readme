@@ -1,0 +1,9 @@
+# Generated from test/ecosystem_ruby_test.rb with RBS::Inline
+
+class EcosystemRubyTest < RepositoryTest
+  def test_the_gemspec_describes_the_package: () -> untyped
+
+  def test_the_file_name_of_the_gem_follows_the_version: () -> untyped
+
+  def test_a_directory_without_a_gemspec_is_no_package: () -> untyped
+end
