@@ -1,0 +1,14 @@
+# Generated from test/content_test.rb with RBS::Inline
+
+class ContentTest < RepositoryTest
+  def test_the_packages_give_the_values: () -> untyped
+
+  def test_parts_that_do_not_apply_are_empty: () -> untyped
+
+  def test_a_directory_has_the_commands_of_its_language: () -> untyped
+
+  private
+
+  # @rbs return: SpreenReadme::Content
+  def content: () -> SpreenReadme::Content
+end
