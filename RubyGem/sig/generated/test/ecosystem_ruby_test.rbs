@@ -6,4 +6,8 @@ class EcosystemRubyTest < RepositoryTest
   def test_the_file_name_of_the_gem_follows_the_version: () -> untyped
 
   def test_a_directory_without_a_gemspec_is_no_package: () -> untyped
+
+  def test_ruby_on_rails_brings_its_own_commands: () -> untyped
+
+  def test_ruby_on_rails_with_rspec: () -> untyped
 end

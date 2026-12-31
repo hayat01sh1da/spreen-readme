@@ -27,4 +27,18 @@ class EcosystemRubyTest < RepositoryTest
     assert_equal(['', ['bundle exec rspec']], [ruby.package, ruby.test])
     assert_empty(ruby.install)
   end
+
+  def test_ruby_on_rails_brings_its_own_commands
+    write('Gemfile' => "gem 'rails'\n", 'bin/rails' => '')
+    ruby = SpreenReadme::Ecosystem::Ruby.new(repository, '.')
+
+    assert_equal([['bin/rails server'], ['bin/rails test']], [ruby.run, ruby.test])
+  end
+
+  def test_ruby_on_rails_with_rspec
+    write('Gemfile' => "gem 'rails'\ngem 'rspec-rails'\n", 'bin/rails' => '')
+    ruby = SpreenReadme::Ecosystem::Ruby.new(repository, '.')
+
+    assert_equal([['bin/rails server'], ['bundle exec rspec']], [ruby.run, ruby.test])
+  end
 end
