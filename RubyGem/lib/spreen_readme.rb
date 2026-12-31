@@ -15,6 +15,7 @@ require_relative 'spreen_readme/badges'
 require_relative 'spreen_readme/content'
 require_relative 'spreen_readme/document'
 require_relative 'spreen_readme/template'
+require_relative 'spreen_readme/merger'
 require_relative 'spreen_readme/application'
 require_relative 'spreen_readme/cli'
 

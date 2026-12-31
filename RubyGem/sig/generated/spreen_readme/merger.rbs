@@ -1,0 +1,62 @@
+# Generated from lib/spreen_readme/merger.rb with RBS::Inline
+
+module SpreenReadme
+  # Brings an existing README up to date. What people wrote stays: only
+  # placeholders, pinned versions and artifact names are replaced. Sections are
+  # added when a template asks for them, because that renumbers the headings
+  # other files may link to.
+  class Merger
+    VERSION_LINE: ::Regexp
+
+    # @rbs rendered: Document
+    # @rbs values: Hash[String, String]
+    # @rbs ecosystems: Array[Ecosystem::Base] -- the ones the README is about
+    # @rbs add: bool -- whether missing sections are added
+    # @rbs return: void
+    def initialize: (Document rendered, Hash[String, String] values, Array[Ecosystem::Base] ecosystems, add: bool) -> void
+
+    # @rbs text: String
+    # @rbs return: String
+    def merge: (String text) -> String
+
+    private
+
+    attr_reader rendered: Document
+
+    attr_reader values: Hash[String, String]
+
+    attr_reader ecosystems: Array[Ecosystem::Base]
+
+    # @rbs document: Document
+    # @rbs return: void
+    def replace_placeholders: (Document document) -> void
+
+    # @rbs document: Document
+    # @rbs return: void
+    def add_sections: (Document document) -> void
+
+    # @rbs document: Document
+    # @rbs position: Integer
+    # @rbs section: untyped
+    # @rbs return: void
+    def insert: (Document document, Integer position, untyped section) -> void
+
+    # Ends the text before a new last section with one empty line.
+    # @rbs document: Document
+    # @rbs return: void
+    def separate: (Document document) -> void
+
+    # @rbs body: String
+    # @rbs last: bool
+    # @rbs return: String
+    def spaced: (String body, last: bool) -> String
+
+    # @rbs document: Document
+    # @rbs return: void
+    def refresh_versions: (Document document) -> void
+
+    # @rbs text: String
+    # @rbs return: String
+    def refresh_artifacts: (String text) -> String
+  end
+end
