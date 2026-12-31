@@ -5,24 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).  
 One repository hosts two packages, so releases are tagged per ecosystem (`ruby-vX.Y.Z` for the RubyGems gem, `python-vX.Y.Z` for the PyPI library).
 
-## Unreleased
+## [0.1.0] - 2026-12-31
 
-### 1. Changed
-
-- Renamed the GitHub Actions workflows to the job-first naming convention: files `<ecosystem>--<job>.yml` -> `<job>--<ecosystem>.yml` (e.g. `ci--pypi.yml`) and workflow names `<Ecosystem> - <Job>` -> `<Job> - <Ecosystem>` (e.g. `CI - PyPI`), with the README status badges updated to match.
-- The release workflows are now `release--rubygem.yml` and `release--pypi.yml`; the RubyGems and PyPI Trusted Publishers are registered against the new filenames.
-- The `Release - RubyGem` workflow declares the `rubygems` environment, so gem releases are listed under the GitHub deployments like the PyPI ones.
-- The daily workflows run [`runtime-and-dependency-bump-action`](https://github.com/hayat01sh1da/runtime-and-dependency-bump-action) instead of the shell scripts under `.github/scripts/`, which are removed.
-
-## [0.1.0] - 2026-08-06
+The first release of both packages.
 
 ### 1. Added
 
+- `readme-update` creates the README at the root and the ones of Ruby, Python and Node.js directories from the files of the repository, with placeholders for what they do not say (Ruby and Python).
+- In existing READMEs it refreshes versions, package file names, badges and placeholders, and leaves everything else as written.
+- `--template` and `--directory-template` replace the built-in formats, `--root-only` limits the run to the root, and `--check` reports without changing anything.
 - Ruby gem packaging: `SpreenReadme` module under `RubyGem/lib/`, `require 'spreen-readme'` shim, `spreen-readme.gemspec`, `exe/readme-update`, and RBS signatures shipped in the gem.
 - Python packaging: `spreen_readme` package under `PyPI/src/`, full PyPI metadata in `pyproject.toml`, `readme-update` console script, and the `py.typed` marker.
-- `readme-update` CLI with a `--path` option selecting the repository whose `README.md` is updated (default: `.`), plus `--version` and `--help`, replacing the interactive `rake update_readme` / `invoke update_readme` tasks as the packaged entry point (Ruby and Python).
-- Injectable output stream: `Application` writes its progress log to an `io` argument (default: stdout), so the behaviour is assertable from the tests in both ecosystems.
-- Release automation: `RubyGem/Rakefile` defines the Bundler gem tasks with the `ruby-` tag prefix, `.github/workflows/rubygem--release.yml` publishes via RubyGems Trusted Publishing on `ruby-v*` tags, and `.github/workflows/pypi--release.yml` publishes via PyPI Trusted Publishers on `python-v*` tags with the OIDC grant isolated in a `pypi`-environment publish job.
+- `readme-update` CLI with `--path` (default: `.`), `--version` and `--help`, replacing the interactive `rake update_readme` / `invoke update_readme` tasks as the packaged entry point (Ruby and Python).
+- Release automation: `RubyGem/Rakefile` defines the Bundler gem tasks with the `ruby-` tag prefix, `.github/workflows/release--rubygem.yml` publishes via RubyGems Trusted Publishing on `ruby-v*` tags, and `.github/workflows/release--pypi.yml` publishes via PyPI Trusted Publishers on `python-v*` tags with the OIDC grant isolated in a `pypi`-environment publish job.
 - Ecosystem-scoped toolchain version files `RubyGem/.ruby-version` and `PyPI/.python-version`, alongside the repository-root ones; `ruby/setup-ruby` resolves the Ruby version from the former during the release run.
 - CLI test suites in both ecosystems (`RubyGem/test/cli_test.rb`, `PyPI/test/test_cli.py`) covering the default run, `--path`, `--version`, `--help` and unknown-option handling.
 
@@ -34,10 +29,11 @@ One repository hosts two packages, so releases are tagged per ecosystem (`ruby-v
 - `RubyGem/Steepfile` type-checks `lib` instead of `src` and loads the `optparse` signatures for the CLI.
 - Renamed `LICENSE` to `LICENSE.txt` and vendored a copy into each ecosystem directory so both packages ship their licence.
 - The daily dependency-update workflows operate on the renamed directories and mirror the dependency versions into the per-ecosystem READMEs.
+- Renamed the GitHub Actions workflows to the job-first naming convention: files `<ecosystem>--<job>.yml` -> `<job>--<ecosystem>.yml` (e.g. `ci--pypi.yml`) and workflow names `<Ecosystem> - <Job>` -> `<Job> - <Ecosystem>` (e.g. `CI - PyPI`), with the README status badges updated to match.
+- The release workflows are now `release--rubygem.yml` and `release--pypi.yml`; the RubyGems and PyPI Trusted Publishers are registered against the new filenames.
+- The `Release - RubyGem` workflow declares the `rubygems` environment, so gem releases are listed under the GitHub deployments like the PyPI ones.
+- The daily workflows run [`runtime-and-dependency-bump-action`](https://github.com/hayat01sh1da/runtime-and-dependency-bump-action) instead of the shell scripts under `.github/scripts/`, which are removed.
 
 ### 3. Removed
 
 - Flat `ruby/src/` and `python/src/` script layouts and the interactive Rake/Invoke tasks (superseded by the packages and the CLI above); the `invoke` dependency is gone.
-
-> [!NOTE]
-> The README-updating logic itself is not implemented yet: `Application#run` reports the target `README.md` and exits successfully. This entry covers the packaging and release scaffolding around it.
