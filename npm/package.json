@@ -1,6 +1,6 @@
 {
   "name": "spreen-readme",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Create README.md from the repository it documents and keep it up to date.",
   "keywords": [
     "cli",
