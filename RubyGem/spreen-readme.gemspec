@@ -7,10 +7,10 @@ Gem::Specification.new do |spec|
   spec.version = SpreenReadme::VERSION
   spec.authors = ['hayat01sh1da']
 
-  spec.summary     = 'Spreen your README: keep README.md up to date from the repository it documents.'
-  spec.description = "Spreen — the falcon's stoop, then the preen. Updates a repository's README.md " \
-                     'via the readme-update CLI, so the documentation stays in step with the sources ' \
-                     'it describes.'
+  spec.summary     = 'Spreen your README: create README.md from the repository it documents and keep it up to date.'
+  spec.description = "Spreen — the falcon's stoop, then the preen. Creates the READMEs a repository is " \
+                     'missing and refreshes versions, package names and badges in the existing ones, ' \
+                     'via the readme-update CLI.'
   spec.homepage = 'https://github.com/hayat01sh1da/spreen-readme'
   spec.license  = 'MIT'
   spec.required_ruby_version = '>= 3.4'

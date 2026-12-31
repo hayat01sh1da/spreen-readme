@@ -1,0 +1,21 @@
+# Generated from test/template_option_test.rb with RBS::Inline
+
+class TemplateOptionTest < RepositoryTest
+  TEMPLATE: ::String
+
+  def setup: () -> untyped
+
+  def teardown: () -> untyped
+
+  def test_variables_are_filled_and_empty_sections_left_out: () -> untyped
+
+  def test_missing_sections_are_added_and_links_follow: () -> untyped
+
+  def test_the_action_section_lists_the_inputs: () -> untyped
+
+  def test_a_missing_template_is_an_error: () -> untyped
+
+  private
+
+  attr_reader template: String
+end
