@@ -1,8 +1,7 @@
 # Generated from lib/spreen_readme/cli.rb with RBS::Inline
 
 module SpreenReadme
-  # Command line interface behind the `readme-update` executable:
-  # `readme-update [--path DIR]`.
+  # Command line interface behind the `readme-update` executable.
   class CLI
     # @rbs argv: Array[String]
     # @rbs return: Integer
@@ -19,12 +18,21 @@ module SpreenReadme
 
     attr_reader argv: Array[String]
 
-    attr_reader path: String
+    attr_reader options: Hash[Symbol, untyped]
 
     attr_reader action: Symbol
 
     # @rbs return: Integer
-    def update_readme: () -> Integer
+    def update_readmes: () -> Integer
+
+    # @rbs application: Application
+    # @rbs return: void
+    def report: (Application application) -> void
+
+    # Step outputs for the workflow that runs the command.
+    # @rbs **outputs: untyped
+    # @rbs return: void
+    def write_outputs: (**untyped outputs) -> void
 
     # @rbs return: Integer
     def print_version: () -> Integer
