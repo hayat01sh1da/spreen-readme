@@ -98,6 +98,18 @@ A template is a README with variables. With one, an existing README also gets th
 
 Any other variable becomes a placeholder.
 
+### 4-4. Supported Frameworks
+
+Both packages recognise these frameworks and write their commands into new READMEs and templates:
+
+|Language |Framework |Recognised by |Execution |Tests |
+|:-|:-|:-|:-|:-|
+|Ruby |Ruby on Rails |`bin/rails` |`bin/rails server` |`bin/rails test`, or `bundle exec rspec` with RSpec |
+|Python |Django |`manage.py` |`python manage.py runserver` |`python manage.py test`, or `pytest` with pytest |
+
+Node.js frameworks such as Next.js need no support of their own: the commands come from the `scripts` in `package.json`.  
+With any other framework, such as Sinatra or Flask, the project is treated as plain Ruby or Python, and what cannot be read from its files becomes a placeholder.
+
 ## 5. GitHub Actions
 
 [README Update](https://github.com/hayat01sh1da/readme-update-action) runs the command in a workflow and opens a pull request with the changes.
