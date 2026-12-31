@@ -7,6 +7,12 @@ target :app do
   check 'test'
   signature 'sig'
 
+  library 'json'
+  library 'uri'
+  library 'open3'
+  library 'fileutils'
+  library 'tmpdir'
+  library 'erb'
   library 'optparse'
   library 'minitest'
 
