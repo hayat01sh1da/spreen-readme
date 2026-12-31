@@ -1,0 +1,37 @@
+# Generated from lib/spreen_readme/template.rb with RBS::Inline
+
+module SpreenReadme
+  # A README with `{{variables}}`. Unknown variables become placeholders, and
+  # a section that turns out empty is left out.
+  class Template
+    VARIABLE: ::Regexp
+
+    ROOT: ::String
+
+    DIRECTORY: ::String
+
+    # For a repository whose project is at the root.
+    ROOT_PROJECT: untyped
+
+    # @rbs text: String
+    # @rbs return: void
+    def initialize: (String text) -> void
+
+    # @rbs values: Hash[String, String]
+    # @rbs return: Document
+    def render: (Hash[String, String] values) -> Document
+
+    private
+
+    # Fills the section and tells whether nothing came out of it.
+    # @rbs section: untyped
+    # @rbs values: Hash[String, String]
+    # @rbs return: bool
+    def blank?: (untyped section, Hash[String, String] values) -> bool
+
+    # @rbs text: String
+    # @rbs values: Hash[String, String]
+    # @rbs return: String
+    def fill: (String text, Hash[String, String] values) -> String
+  end
+end
