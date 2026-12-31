@@ -1,0 +1,15 @@
+# Generated from test/template_test.rb with RBS::Inline
+
+class TemplateTest < Minitest::Test
+  TEXT: ::String
+
+  def test_variables_are_filled: () -> untyped
+
+  def test_empty_sections_are_left_out: () -> untyped
+
+  private
+
+  # @rbs values: Hash[String, String]
+  # @rbs return: String
+  def render: (Hash[String, String] values) -> String
+end
