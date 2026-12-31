@@ -17,3 +17,30 @@ Naming/FileName:
   # lib/spreen-readme.rb mirrors the gem name so `require 'spreen-readme'` works.
   Exclude:
     - lib/spreen-readme.rb
+
+# The classes that describe a project branch on many small optional parts;
+# splitting them further would scatter one section.
+Metrics/AbcSize:
+  Max: 32
+
+Metrics/ClassLength:
+  Max: 120
+
+Metrics/ModuleLength:
+  Max: 120
+
+Metrics/CyclomaticComplexity:
+  Max: 10
+
+Metrics/MethodLength:
+  Max: 20
+
+Metrics/ParameterLists:
+  CountKeywordArgs: false
+
+Metrics/PerceivedComplexity:
+  Max: 10
+
+Minitest/MultipleAssertions:
+  # The tests check one rendered README from several angles.
+  Max: 8
