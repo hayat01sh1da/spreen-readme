@@ -1,0 +1,7 @@
+# Generated from test/ecosystem_node_test.rb with RBS::Inline
+
+class EcosystemNodeTest < RepositoryTest
+  def test_the_scripts_become_commands: () -> untyped
+
+  def test_a_project_with_a_command_is_a_package: () -> untyped
+end

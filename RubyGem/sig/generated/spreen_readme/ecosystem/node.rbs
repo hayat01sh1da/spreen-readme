@@ -1,0 +1,69 @@
+# Generated from lib/spreen_readme/ecosystem/node.rb with RBS::Inline
+
+module SpreenReadme
+  module Ecosystem
+    # npm packages and other Node.js projects, front-end frameworks included.
+    class Node < Base
+      MANIFEST: ::Regexp
+
+      # @rbs return: String
+      def language: () -> String
+
+      # @rbs return: Array[String]
+      def environment: () -> Array[String]
+
+      # @rbs return: String
+      def kind: () -> String
+
+      # @rbs return: String
+      def package: () -> String
+
+      # @rbs return: String
+      def description: () -> String
+
+      # @rbs return: Array[String]
+      def commands: () -> Array[String]
+
+      # @rbs return: Array[String]
+      def install: () -> Array[String]
+
+      # @rbs return: Array[String]
+      def setup: () -> Array[String]
+
+      # @rbs return: Array[String]
+      def run: () -> Array[String]
+
+      # @rbs return: Array[String]
+      def test: () -> Array[String]
+
+      # @rbs return: Array[String]
+      def lint: () -> Array[String]
+
+      # @rbs return: Array[String]
+      def types: () -> Array[String]
+
+      # @rbs return: Array[String]
+      def build: () -> Array[String]
+
+      private
+
+      # @rbs return: Hash[String, untyped]
+      def manifest: () -> Hash[String, untyped]
+
+      # @rbs name: String
+      # @rbs return: Hash[String, untyped]
+      def hash: (String name) -> Hash[String, untyped]
+
+      # @rbs value: untyped
+      # @rbs return: String
+      def text: (untyped value) -> String
+
+      # @rbs return: String
+      def manager: () -> String
+
+      # @rbs *names: String
+      # @rbs return: Array[String]
+      def script: (*String names) -> Array[String]
+    end
+  end
+end
