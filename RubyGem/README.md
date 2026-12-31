@@ -70,7 +70,7 @@ $ bundle exec steep check
 
 ```command
 $ gem build spreen-readme.gemspec
-$ gem install ./spreen-readme-0.1.0.gem
+$ gem install ./spreen-readme-1.0.0.gem
 ```
 
 Releases are tagged `ruby-vX.Y.Z`; update [CHANGELOG.md](../CHANGELOG.md) with every release.
