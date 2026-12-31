@@ -1,0 +1,43 @@
+# Generated from lib/spreen_readme/action.rb with RBS::Inline
+
+module SpreenReadme
+  # The inputs of the GitHub Action a repository publishes.
+  class Action
+    PATHS: Array[String]
+
+    # @rbs repository: Repository
+    # @rbs return: void
+    def initialize: (Repository repository) -> void
+
+    # @rbs return: String
+    def section: () -> String
+
+    private
+
+    attr_reader repository: Repository
+
+    # @rbs return: String
+    def usage: () -> String
+
+    # @rbs return: String
+    def table: () -> String
+
+    # Markdown for a table cell. A pipe that is already escaped counts as one.
+    # @rbs text: String
+    # @rbs return: String
+    def cell: (String text) -> String
+
+    # @rbs text: String
+    # @rbs return: String
+    def code: (String text) -> String
+
+    # The part of YAML that action metadata uses: two nested levels of plain,
+    # quoted and folded values.
+    # @rbs return: Hash[String, Hash[String, String]]
+    def inputs: () -> Hash[String, Hash[String, String]]
+
+    # @rbs value: String
+    # @rbs return: String
+    def scalar: (String value) -> String
+  end
+end

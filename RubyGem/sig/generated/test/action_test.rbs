@@ -1,0 +1,7 @@
+# Generated from test/action_test.rb with RBS::Inline
+
+class ActionTest < RepositoryTest
+  def test_the_inputs_become_a_table: () -> untyped
+
+  def test_a_repository_without_an_action_has_no_section: () -> untyped
+end
