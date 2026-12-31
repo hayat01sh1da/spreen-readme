@@ -1,0 +1,9 @@
+# Generated from test/git_repository_test.rb with RBS::Inline
+
+class GitRepositoryTest < RepositoryTest
+  def test_the_remote_names_the_repository: () -> untyped
+
+  def test_ignored_files_are_left_out: () -> untyped
+
+  def test_directories_of_dependencies_and_tests_are_skipped: () -> untyped
+end
