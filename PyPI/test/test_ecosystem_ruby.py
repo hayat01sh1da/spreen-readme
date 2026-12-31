@@ -33,3 +33,20 @@ def test_a_directory_without_a_gemspec_is_no_package(
 
     assert (ruby.package(), ruby.install()) == ('', [])
     assert ruby.test() == ['bundle exec rspec']
+
+
+def test_ruby_on_rails_brings_its_own_commands(project: Project) -> None:
+    project.write({'Gemfile': "gem 'rails'\n", 'bin/rails': ''})
+    ruby = Ruby(Repository(str(project.root)), '.')
+
+    assert ruby.run() == ['bin/rails server']
+    assert ruby.test() == ['bin/rails test']
+
+
+def test_ruby_on_rails_with_rspec(project: Project) -> None:
+    project.write({'Gemfile': "gem 'rails'\ngem 'rspec-rails'\n",
+                   'bin/rails': ''})
+    ruby = Ruby(Repository(str(project.root)), '.')
+
+    assert ruby.run() == ['bin/rails server']
+    assert ruby.test() == ['bundle exec rspec']
