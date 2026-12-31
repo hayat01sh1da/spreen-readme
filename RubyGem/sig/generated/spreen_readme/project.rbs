@@ -1,0 +1,33 @@
+# Generated from lib/spreen_readme/project.rb with RBS::Inline
+
+module SpreenReadme
+  # A directory that holds the manifest of at least one language.
+  class Project
+    ECOSYSTEMS: Array[untyped]
+
+    attr_reader directory: String
+
+    attr_reader ecosystems: Array[Ecosystem::Base]
+
+    # @rbs repository: Repository
+    # @rbs return: Array[Project]
+    def self.all: (Repository repository) -> Array[Project]
+
+    # @rbs directory: String
+    # @rbs ecosystems: Array[Ecosystem::Base]
+    # @rbs return: void
+    def initialize: (String directory, Array[Ecosystem::Base] ecosystems) -> void
+
+    # @rbs return: bool
+    def root?: () -> bool
+
+    # @rbs return: Array[Ecosystem::Base]
+    def packages: () -> Array[Ecosystem::Base]
+
+    # @rbs return: String
+    def description: () -> String
+
+    # @rbs return: String
+    def languages: () -> String
+  end
+end

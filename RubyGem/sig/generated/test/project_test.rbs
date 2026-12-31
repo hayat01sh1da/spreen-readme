@@ -1,0 +1,5 @@
+# Generated from test/project_test.rb with RBS::Inline
+
+class ProjectTest < RepositoryTest
+  def test_every_directory_with_a_manifest_is_a_project: () -> untyped
+end
