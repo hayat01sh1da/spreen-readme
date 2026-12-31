@@ -5,6 +5,7 @@
 [![Actions Status: Daily Dependencies Update - RubyGem](https://github.com/hayat01sh1da/spreen-readme/workflows/Daily%20Dependencies%20Update%20-%20RubyGem/badge.svg)](https://github.com/hayat01sh1da/spreen-readme/actions?query=workflow%3A%22Daily%20Dependencies%20Update%20-%20RubyGem%22)
 [![Actions Status: Daily Runtime Update - PyPI](https://github.com/hayat01sh1da/spreen-readme/workflows/Daily%20Runtime%20Update%20-%20PyPI/badge.svg)](https://github.com/hayat01sh1da/spreen-readme/actions?query=workflow%3A%22Daily%20Runtime%20Update%20-%20PyPI%22)
 [![Actions Status: Daily Runtime Update - RubyGem](https://github.com/hayat01sh1da/spreen-readme/workflows/Daily%20Runtime%20Update%20-%20RubyGem/badge.svg)](https://github.com/hayat01sh1da/spreen-readme/actions?query=workflow%3A%22Daily%20Runtime%20Update%20-%20RubyGem%22)
+[![Actions Status: Trial - Actions](https://github.com/hayat01sh1da/spreen-readme/workflows/Trial%20-%20Actions/badge.svg)](https://github.com/hayat01sh1da/spreen-readme/actions?query=workflow%3A%22Trial%20-%20Actions%22)
 
 # spreen-readme
 

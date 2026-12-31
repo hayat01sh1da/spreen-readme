@@ -1,8 +1,8 @@
 ## 1. Environment
 
-- Ruby 3.4.0
+- Ruby 4.1.0
 - Gemfile 4.1.0.beta1
-- Bundler 4.1.0.beta1
+- Bundler 4.1.4
 
 ## 2. Installation
 
