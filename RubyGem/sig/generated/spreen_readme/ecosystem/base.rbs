@@ -1,0 +1,97 @@
+# Generated from lib/spreen_readme/ecosystem/base.rb with RBS::Inline
+
+module SpreenReadme
+  module Ecosystem
+    # What one language says about a directory. Everything is read from the
+    # files; nothing of the project is executed.
+    class Base
+      # @rbs repository: Repository
+      # @rbs directory: String
+      # @rbs return: void
+      def initialize: (Repository repository, String directory) -> void
+
+      # @rbs return: String
+      def language: () -> String
+
+      # `- Ruby 4.1.0` lines.
+      # @rbs return: Array[String]
+      def environment: () -> Array[String]
+
+      # The kind of the package, such as `RubyGems gem`.
+      # @rbs return: String
+      def kind: () -> String
+
+      # The name of the package, empty when the directory holds none.
+      # @rbs return: String
+      def package: () -> String
+
+      # @rbs return: String
+      def description: () -> String
+
+      # The commands the package installs.
+      # @rbs return: Array[String]
+      def commands: () -> Array[String]
+
+      # How a user installs the package.
+      # @rbs return: Array[String]
+      def install: () -> Array[String]
+
+      # How a developer installs the dependencies.
+      # @rbs return: Array[String]
+      def setup: () -> Array[String]
+
+      # @rbs return: Array[String]
+      def run: () -> Array[String]
+
+      # @rbs return: Array[String]
+      def test: () -> Array[String]
+
+      # @rbs return: Array[String]
+      def lint: () -> Array[String]
+
+      # @rbs return: Array[String]
+      def types: () -> Array[String]
+
+      # @rbs return: Array[String]
+      def build: () -> Array[String]
+
+      # File names that contain the version, as a pattern and what it becomes.
+      # @rbs return: Array[[Regexp, String]]
+      def artifacts: () -> Array[[ Regexp, String ]]
+
+      private
+
+      attr_reader repository: Repository
+
+      attr_reader directory: String
+
+      # @rbs name: String
+      # @rbs return: String
+      def path: (String name) -> String
+
+      # @rbs name: String
+      # @rbs return: bool
+      def file?: (String name) -> bool
+
+      # @rbs name: String
+      # @rbs return: String
+      def read: (String name) -> String
+
+      # The files directly in the directory or below it.
+      # @rbs pattern: Regexp
+      # @rbs return: Array[String]
+      def files: (Regexp pattern) -> Array[String]
+
+      # The first line of a version file here or at the root.
+      # @rbs *names: String
+      # @rbs return: String
+      def pinned: (*String names) -> String
+
+      # `- Ruby 4.1.0`, or a placeholder.
+      # @rbs name: String
+      # @rbs version: String
+      # @rbs return: String
+      def version_line: (String name, String version) -> String
+    end
+  end
+end
