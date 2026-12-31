@@ -1,0 +1,60 @@
+# Generated from lib/spreen_readme/badges.rb with RBS::Inline
+
+module SpreenReadme
+  # The status badges of the workflows.
+  class Badges
+    # Workflows GitHub runs without a file in the repository.
+    DYNAMIC: Array[String]
+
+    # @rbs repository: Repository
+    # @rbs return: void
+    def initialize: (Repository repository) -> void
+
+    # Release workflows run on tags only, so they get no badge of their own.
+    # @rbs return: Array[String]
+    def lines: () -> Array[String]
+
+    # Drops the badges of workflows that are gone and adds the missing ones
+    # to a README that has badges.
+    # @rbs text: String
+    # @rbs return: [String, Array[String]]
+    def refresh: (String text) -> [ String, Array[String] ]
+
+    private
+
+    attr_reader repository: Repository
+
+    # Workflow names by file name.
+    # @rbs return: Hash[String, String]
+    def workflows: () -> Hash[String, String]
+
+    # @rbs name: String
+    # @rbs return: String
+    def badge: (String name) -> String
+
+    # The name of the workflow a line shows, nil when it is no badge of this
+    # repository.
+    # @rbs line: String
+    # @rbs return: String?
+    def workflow_of: (String line) -> String?
+
+    # @rbs name: String
+    # @rbs return: bool
+    def alive?: (String name) -> bool
+
+    # @rbs badges: Array[String]
+    # @rbs return: Array[String]
+    def sort: (Array[String] badges) -> Array[String]
+
+    # @rbs line: String
+    # @rbs return: String
+    def workflow_label: (String line) -> String
+
+    # Puts the new badges where the first one was.
+    # @rbs text: String
+    # @rbs old: Array[String]
+    # @rbs new: Array[String]
+    # @rbs return: String
+    def replace: (String text, Array[String] old, Array[String] new) -> String
+  end
+end

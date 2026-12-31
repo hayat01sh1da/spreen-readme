@@ -11,6 +11,7 @@ require_relative 'spreen_readme/ecosystem/python'
 require_relative 'spreen_readme/ecosystem/node'
 require_relative 'spreen_readme/project'
 require_relative 'spreen_readme/action'
+require_relative 'spreen_readme/badges'
 require_relative 'spreen_readme/application'
 require_relative 'spreen_readme/cli'
 
