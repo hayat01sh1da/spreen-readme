@@ -3,7 +3,7 @@ README.md from the repository it documents and keeps it up to date."""
 
 from .application import Application
 
-__version__ = '1.0.0'
+__version__ = '2.0.0'
 
 __all__ = [
     'Application',

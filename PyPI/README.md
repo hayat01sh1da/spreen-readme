@@ -72,7 +72,7 @@ $ mypy .
 ```command
 $ python -m build
 $ twine check dist/*
-$ pipx install ./dist/spreen_readme-1.0.0-py3-none-any.whl
+$ pipx install ./dist/spreen_readme-2.0.0-py3-none-any.whl
 ```
 
 Releases are tagged `python-vX.Y.Z`; update [CHANGELOG.md](../CHANGELOG.md) with every release.
