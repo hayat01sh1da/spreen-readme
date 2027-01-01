@@ -64,7 +64,7 @@ module SpreenReadme
     def projects = @projects ||= Project.all(repository)
 
     # @rbs return: Content
-    def content = @content ||= Content.new(repository, projects)
+    def content = @content ||= Content.new(repository:, projects:)
 
     # A directory without a README is left alone when the README of a directory
     # above it, other than the root, already speaks for it.
@@ -98,7 +98,7 @@ module SpreenReadme
 
       rendered = Template.new(template || default).render(values)
       current  = repository.read(path)
-      result   = Merger.new(rendered, values, ecosystems, add: !template.nil?).merge(current)
+      result   = Merger.new(rendered:, values:, ecosystems:, add: !template.nil?).merge(current)
       save(path, current, badges(path, result))
     end
 
@@ -132,7 +132,7 @@ module SpreenReadme
       exists  = repository.file?(path)
       windows = exists && repository.raw(path).lines.first.to_s.end_with?("\r\n")
       (exists ? updated : created) << path
-      repository.write(path, windows ? result.gsub("\n", "\r\n") : result) unless @check
+      repository.write(path:, content: windows ? result.gsub("\n", "\r\n") : result) unless @check
     end
   end
 end

@@ -4,7 +4,7 @@
 module SpreenReadme
   # A README split at its `##` headings.
   class Document
-    Section = Struct.new(:heading, :body)
+    Section = Struct.new(:heading, :body, keyword_init: true)
 
     NUMBER = /\A(##+\s+)\d+\.\s+/
 
@@ -36,19 +36,19 @@ module SpreenReadme
       text.each_line do |line|
         fence = !fence if !comment && line.match?(/\A\s*(?:```|~~~)/)
         if !comment && !fence && line.match?(/\A##\s/)
-          sections << Section.new(line, +'')
+          sections << Section.new(heading: line, body: +'')
         else
           (sections.empty? ? preamble : sections.last.body) << line
         end
-        comment = open_comment?(line, comment) unless fence
+        comment = open_comment?(line:, comment:) unless fence
       end
-      new(preamble, sections)
+      new(preamble:, sections:)
     end
 
     # @rbs line: String
     # @rbs comment: bool
     # @rbs return: bool
-    def self.open_comment?(line, comment)
+    def self.open_comment?(line:, comment:)
       opening = line.rindex('<!--') || -1
       closing = line.rindex('-->') || -1
       opening == closing ? comment : opening > closing
@@ -57,7 +57,7 @@ module SpreenReadme
     # @rbs preamble: String
     # @rbs sections: Array[untyped]
     # @rbs return: void
-    def initialize(preamble, sections)
+    def initialize(preamble:, sections:)
       @preamble = preamble
       @sections = sections
     end

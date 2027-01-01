@@ -8,7 +8,7 @@ module SpreenReadme
     # @rbs repository: Repository
     # @rbs projects: Array[Project]
     # @rbs return: void
-    def initialize(repository, projects)
+    def initialize(repository:, projects:)
       @repository = repository
       @projects   = projects
     end
