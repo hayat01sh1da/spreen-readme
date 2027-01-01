@@ -21,15 +21,16 @@ class Application:
     """Template paths are relative to the current directory."""
 
     @classmethod
-    def run(cls, path: str = '.', template: str | None = None,
+    def run(cls, *, path: str = '.', template: str | None = None,
             directory_template: str | None = None, root_only: bool = False,
             check: bool = False) -> 'Application':
-        application = cls(path, template, directory_template, root_only,
-                          check)
+        application = cls(path=path, template=template,
+                          directory_template=directory_template,
+                          root_only=root_only, check=check)
         application._run()
         return application
 
-    def __init__(self, path: str = '.', template: str | None = None,
+    def __init__(self, *, path: str = '.', template: str | None = None,
                  directory_template: str | None = None,
                  root_only: bool = False, check: bool = False) -> None:
         self._repository = Repository(path)
@@ -50,7 +51,7 @@ class Application:
     # private
 
     def _run(self) -> None:
-        content = Content(self._repository, self._projects)
+        content = Content(repository=self._repository, projects=self._projects)
         at_root = any(project.is_root for project in self._projects)
         self._process('.', self._template,
                       ROOT_PROJECT if at_root else ROOT, content.root(),
@@ -93,8 +94,8 @@ class Application:
             return
         rendered = Template(template or default).render(values)
         current = self._repository.read(path)
-        merger = Merger(rendered, values, ecosystems,
-                        add=template is not None)
+        merger = Merger(rendered=rendered, values=values,
+                        ecosystems=ecosystems, add=template is not None)
         self._save(path, current, self._badges(path, merger.merge(current)))
 
     def _readme_in(self, directory: str) -> str:
@@ -124,4 +125,4 @@ class Application:
             result = result.replace('\n', '\r\n')
         (self.updated if exists else self.created).append(path)
         if not self._check:
-            self._repository.write(path, result)
+            self._repository.write(path=path, content=result)

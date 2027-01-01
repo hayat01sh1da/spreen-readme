@@ -9,7 +9,7 @@ from .repository import Repository
 ECOSYSTEMS: tuple[type[Ecosystem], ...] = (Ruby, Python, Node)
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, kw_only=True)
 class Project:
     """A directory that holds the manifest of at least one language."""
 
@@ -22,8 +22,8 @@ class Project:
         for ecosystem in ECOSYSTEMS:
             for directory in repository.directories_with(ecosystem.MANIFEST):
                 found.setdefault(directory, []).append(
-                    ecosystem(repository, directory))
-        return [cls(directory, found[directory])
+                    ecosystem(repository=repository, directory=directory))
+        return [cls(directory=directory, ecosystems=found[directory])
                 for directory in sorted(found)]
 
     @property

@@ -10,9 +10,10 @@ RENDERED = ('# neat\n\n## 1. Environment\n\n- Ruby 4.1.0\n\n'
 
 
 def merge(project: Project, text: str, add: bool) -> str:
-    ruby = Ruby(Repository(str(project.root)), 'RubyGem')
+    ruby = Ruby(repository=Repository(str(project.root)), directory='RubyGem')
     values = {'description': 'Neat.', 'environment': '- Ruby 4.1.0\n'}
-    return Merger(Document(RENDERED), values, [ruby], add).merge(text)
+    return Merger(rendered=Document(RENDERED), values=values,
+                  ecosystems=[ruby], add=add).merge(text)
 
 
 def test_only_facts_change(project: Project) -> None:

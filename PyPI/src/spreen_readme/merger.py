@@ -15,7 +15,7 @@ class Merger:
     are added when a template asks for them, because that renumbers the
     headings other files may link to."""
 
-    def __init__(self, rendered: Document, values: dict[str, str],
+    def __init__(self, *, rendered: Document, values: dict[str, str],
                  ecosystems: list[Ecosystem], add: bool) -> None:
         self._rendered = rendered
         self._values = values
@@ -72,7 +72,7 @@ class Merger:
         elif last:
             document.preamble = self._spaced(document.preamble, False)
         document.sections.insert(position, Section(
-            section.heading, self._spaced(section.body, last)))
+            heading=section.heading, body=self._spaced(section.body, last)))
 
     @staticmethod
     def _spaced(body: str, last: bool) -> str:

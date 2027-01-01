@@ -13,7 +13,7 @@ class Ecosystem:
     language: str
     kind: str
 
-    def __init__(self, repository: Repository, directory: str) -> None:
+    def __init__(self, *, repository: Repository, directory: str) -> None:
         self._repository = repository
         self._directory = directory
 

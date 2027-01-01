@@ -61,8 +61,9 @@ def main(argv: list[str] | None = None) -> int:
     args = _build_parser().parse_args(argv)
     try:
         application = Application.run(
-            args.path, args.template, args.directory_template,
-            args.root_only, args.check)
+            path=args.path, template=args.template,
+            directory_template=args.directory_template,
+            root_only=args.root_only, check=args.check)
         _report(application, args.check)
         _write_outputs(application)
     except (SpreenReadmeError, OSError) as error:

@@ -10,7 +10,7 @@ class Content:
     """The values of the template variables. An empty value means that the
     part does not apply; a missing one is a placeholder."""
 
-    def __init__(self, repository: Repository,
+    def __init__(self, *, repository: Repository,
                  projects: list[Project]) -> None:
         self._repository = repository
         self._projects = projects

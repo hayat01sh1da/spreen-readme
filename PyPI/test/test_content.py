@@ -9,7 +9,8 @@ from spreen_readme.repository import Repository
 def test_the_packages_give_the_values(project: Work) -> None:
     project.write(GEM)
     repository = Repository(str(project.root))
-    values = Content(repository, Project.all(repository)).root()
+    values = Content(
+        repository=repository, projects=Project.all(repository)).root()
 
     assert values['name'] == 'neat-tool'
     assert values['description'] == 'Tidies things up.'
@@ -20,7 +21,8 @@ def test_the_packages_give_the_values(project: Work) -> None:
 
 
 def test_parts_that_do_not_apply_are_empty(project: Work) -> None:
-    values = Content(Repository(str(project.root)), []).root()
+    values = Content(
+        repository=Repository(str(project.root)), projects=[]).root()
 
     assert values['description'] == \
         '_TODO: describe what this repository does._'
@@ -32,7 +34,8 @@ def test_a_directory_has_the_commands_of_its_language(project: Work) -> None:
     project.write(GEM)
     repository = Repository(str(project.root))
     projects = Project.all(repository)
-    values = Content(repository, projects).directory(projects[0])
+    values = Content(
+        repository=repository, projects=projects).directory(projects[0])
 
     assert values['environment'] == '- Ruby 4.1.0\n- Bundler 4.1.4\n'
     assert values['test'] == '```command\n$ bundle exec rake\n```\n'

@@ -38,7 +38,7 @@ class Repository:
         return (self.root / path).read_bytes().decode(
             'utf-8', errors='replace')
 
-    def write(self, path: str, content: str) -> None:
+    def write(self, *, path: str, content: str) -> None:
         (self.root / path).write_bytes(content.encode())
 
     @cached_property
