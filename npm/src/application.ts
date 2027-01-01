@@ -58,7 +58,7 @@ export class Application {
   }
 
   run(): void {
-    const content = new Content(this.#repository, this.#projects);
+    const content = new Content({ repository: this.#repository, projects: this.#projects });
     const own = this.#projects.some(({ isRoot }) => isRoot);
     const all = this.#projects.flatMap(({ ecosystems }) => ecosystems);
     this.#process('.', this.#template, own ? ROOT_PROJECT : ROOT, content.root, all);
@@ -97,7 +97,7 @@ export class Application {
       this.notices.push(`${path} is not Markdown and stays as it is`);
       return;
     }
-    const rendered = render(template ?? fallback, values);
+    const rendered = render({ template: template ?? fallback, values });
     const current = this.#repository.read(path);
     const result = new Merger({ rendered, values, ecosystems, add: template !== undefined }).merge(current);
     this.#save(path, current, this.#refreshBadges(path, result));
@@ -128,7 +128,7 @@ export class Application {
     const exists = this.#repository.has(path);
     const isWindows = exists && /^[^\n]*\r\n/.test(this.#repository.raw(path));
     (exists ? this.updated : this.created).push(path);
-    if (!this.#check) this.#repository.write(path, isWindows ? result.replaceAll('\n', '\r\n') : result);
+    if (!this.#check) this.#repository.write({ path, content: isWindows ? result.replaceAll('\n', '\r\n') : result });
   }
 }
 

@@ -38,7 +38,7 @@ export class Repository {
     return readFileSync(join(this.root, path), 'utf8');
   }
 
-  write(path: string, content: string): void {
+  write({ path, content }: { path: string; content: string }): void {
     writeFileSync(join(this.root, path), content);
   }
 

@@ -15,7 +15,7 @@ export class Ruby extends Ecosystem {
   override get environment(): string[] {
     const ruby = this.pinned('.ruby-version') || this.#field('required_ruby_version');
     const bundler = /^BUNDLED WITH\n\s+(\S+)/m.exec(this.read('Gemfile.lock'))?.[1];
-    return [versionLine('Ruby', ruby), ...(bundler ? [`- Bundler ${bundler}`] : [])];
+    return [versionLine({ name: 'Ruby', version: ruby }), ...(bundler ? [`- Bundler ${bundler}`] : [])];
   }
 
   override get package(): string {

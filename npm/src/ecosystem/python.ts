@@ -12,7 +12,7 @@ export class Python extends Ecosystem {
   override readonly kind = 'PyPI library';
 
   override get environment(): string[] {
-    return [versionLine('Python', this.pinned('.python-version') || this.#field('requires-python'))];
+    return [versionLine({ name: 'Python', version: this.pinned('.python-version') || this.#field('requires-python') })];
   }
 
   override get package(): string {

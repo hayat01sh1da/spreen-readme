@@ -15,7 +15,7 @@ export class CommandWorkspace extends Workspace {
   /** Runs the command. */
   update(...argv: string[]): { status: number; out: string; err: string } {
     const [stdout, stderr] = [new StringOutput(), new StringOutput()];
-    const status = CLI.start(['--path', this.root, ...argv], { stdout, stderr });
+    const status = CLI.start({ argv: ['--path', this.root, ...argv], streams: { stdout, stderr } });
     return { status, out: stdout.text, err: stderr.text };
   }
 }

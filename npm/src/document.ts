@@ -32,7 +32,7 @@ export class Document {
   sections: Section[];
 
   static parse(text: string): Document {
-    const document = new Document('', []);
+    const document = new Document({ preamble: '', sections: [] });
     let comment = false;
     let fence = false;
     for (const line of linesOf(text)) {
@@ -46,7 +46,7 @@ export class Document {
     return document;
   }
 
-  constructor(preamble: string, sections: Section[]) {
+  constructor({ preamble, sections }: { preamble: string; sections: Section[] }) {
     this.preamble = preamble;
     this.sections = sections;
   }
