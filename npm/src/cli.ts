@@ -16,11 +16,13 @@ export class CLI {
   #action = (): number => this.#updateReadmes();
 
   /** Returns the exit status. */
-  static start(argv: readonly string[] = process.argv.slice(2), streams: Streams = process): number {
-    return new CLI(argv, streams).run();
+  static start({ argv = process.argv.slice(2), streams = process }: {
+    argv?: readonly string[]; streams?: Streams;
+  } = {}): number {
+    return new CLI({ argv, streams }).run();
   }
 
-  constructor(argv: readonly string[], streams: Streams = process) {
+  constructor({ argv, streams = process }: { argv: readonly string[]; streams?: Streams }) {
     this.#argv = argv;
     this.#streams = streams;
     this.#parser = this.#createParser();
@@ -71,19 +73,41 @@ export class CLI {
   #createParser(): OptionParser {
     const parser = new OptionParser('Usage: readme-update [options]');
     return parser
-      .on('--path DIR', 'Repository to update (default: .)', (value) => { this.#options.path = value; })
-      .on('--template PATH', 'Template of the README at the root', (value) => { this.#options.template = value; })
-      .on('--directory-template PATH', 'Template of the READMEs of the language directories', (value) => {
-        this.#options.directoryTemplate = value;
+      .on({
+        flag: '--path DIR',
+        description: 'Repository to update (default: .)',
+        handler: (value) => { this.#options.path = value; },
       })
-      .on('--root-only', 'Leave the READMEs of the language directories alone', () => {
-        this.#options.rootOnly = true;
+      .on({
+        flag: '--template PATH',
+        description: 'Template of the README at the root',
+        handler: (value) => { this.#options.template = value; },
       })
-      .on('--check', 'Change nothing; exit with 1 when a README is missing or out of date', () => {
-        this.#options.check = true;
+      .on({
+        flag: '--directory-template PATH',
+        description: 'Template of the READMEs of the language directories',
+        handler: (value) => { this.#options.directoryTemplate = value; },
       })
-      .on('--version', 'Print the version', () => { this.#action = () => this.#print(`${VERSION}\n`); })
-      .on('-h, --help', 'Print this help', () => { this.#action = () => this.#print(parser.toString()); });
+      .on({
+        flag: '--root-only',
+        description: 'Leave the READMEs of the language directories alone',
+        handler: () => { this.#options.rootOnly = true; },
+      })
+      .on({
+        flag: '--check',
+        description: 'Change nothing; exit with 1 when a README is missing or out of date',
+        handler: () => { this.#options.check = true; },
+      })
+      .on({
+        flag: '--version',
+        description: 'Print the version',
+        handler: () => { this.#action = () => this.#print(`${VERSION}\n`); },
+      })
+      .on({
+        flag: '-h, --help',
+        description: 'Print this help',
+        handler: () => { this.#action = () => this.#print(parser.toString()); },
+      });
   }
 }
 

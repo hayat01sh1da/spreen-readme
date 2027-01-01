@@ -18,7 +18,7 @@ test('the project file describes the package', () => {
   workspace.write({
     'PyPI/pyproject.toml': PYPROJECT, 'PyPI/requirements.txt': 'pytest\n', '.python-version': '3.14.2\n',
   });
-  const python = new Python(workspace.repository, 'PyPI');
+  const python = new Python({ repository: workspace.repository, directory: 'PyPI' });
 
   assert.deepEqual(
     [python.package, python.description, python.commands], ['neat-tool', 'Tidies things up.', ['neat']],
@@ -30,21 +30,21 @@ test('the project file describes the package', () => {
 
 test('requirements alone are no package', () => {
   workspace.write({ 'requirements.txt': 'pytest\n' });
-  const python = new Python(workspace.repository, '.');
+  const python = new Python({ repository: workspace.repository, directory: '.' });
 
   assert.deepEqual([python.package, python.setup], ['', ['pip install -r requirements.txt']]);
 });
 
 test('Django brings its own commands', () => {
   workspace.write({ 'requirements.txt': 'Django\n', 'manage.py': '' });
-  const { run, test: tests } = new Python(workspace.repository, '.');
+  const { run, test: tests } = new Python({ repository: workspace.repository, directory: '.' });
 
   assert.deepEqual([run, tests], [['python manage.py runserver'], ['python manage.py test']]);
 });
 
 test('Django with pytest', () => {
   workspace.write({ 'requirements.txt': 'Django\npytest\n', 'manage.py': '' });
-  const { run, test: tests } = new Python(workspace.repository, '.');
+  const { run, test: tests } = new Python({ repository: workspace.repository, directory: '.' });
 
   assert.deepEqual([run, tests], [['python manage.py runserver'], ['pytest']]);
 });

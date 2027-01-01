@@ -81,7 +81,7 @@ ${DIRECTORY}
  * Fills the `{{variables}}` of a README. Unknown variables become placeholders,
  * and a section that turns out empty is left out.
  */
-export function render(template: string, values: Values): Document {
+export function render({ template, values }: { template: string; values: Values }): Document {
   const document = Document.parse(template);
   const numbered = document.isNumbered;
   document.preamble = fill(document.preamble, values);

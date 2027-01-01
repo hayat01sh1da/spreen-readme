@@ -16,14 +16,14 @@ export class Project {
     const found = new Map<string, Ecosystem[]>();
     for (const Language of ECOSYSTEMS) {
       for (const directory of repository.directoriesWith(Language.MANIFEST)) {
-        found.set(directory, [...found.get(directory) ?? [], new Language(repository, directory)]);
+        found.set(directory, [...found.get(directory) ?? [], new Language({ repository, directory })]);
       }
     }
     return [...found].sort(([one], [other]) => byBytes(one, other))
-      .map(([directory, ecosystems]) => new Project(directory, ecosystems));
+      .map(([directory, ecosystems]) => new Project({ directory, ecosystems }));
   }
 
-  constructor(directory: string, ecosystems: readonly Ecosystem[]) {
+  constructor({ directory, ecosystems }: { directory: string; ecosystems: readonly Ecosystem[] }) {
     this.directory = directory;
     this.ecosystems = ecosystems;
   }

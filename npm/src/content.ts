@@ -15,7 +15,7 @@ export class Content {
   readonly #repository: Repository;
   readonly #projects: readonly Project[];
 
-  constructor(repository: Repository, projects: readonly Project[]) {
+  constructor({ repository, projects }: { repository: Repository; projects: readonly Project[] }) {
     this.#repository = repository;
     this.#projects = projects;
   }

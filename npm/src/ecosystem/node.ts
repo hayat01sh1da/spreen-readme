@@ -13,7 +13,10 @@ export class Node extends Ecosystem {
   override get environment(): string[] {
     const node = this.pinned('.node-version', '.nvmrc') || this.#text(this.#mapping('engines').node);
     const [, manager, version] = /^(\w+)@(\d[\w.]*)/.exec(this.#text(this.#fields.packageManager)) ?? [];
-    return [versionLine('Node.js', node), ...(manager && version ? [`- ${manager} ${version}`] : [])];
+    return [
+      versionLine({ name: 'Node.js', version: node }),
+      ...(manager && version ? [`- ${manager} ${version}`] : []),
+    ];
   }
 
   override get package(): string {

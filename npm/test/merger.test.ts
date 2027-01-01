@@ -13,7 +13,7 @@ function merge(text: string, { add }: { add: boolean }): string {
   return new Merger({
     rendered: Document.parse(RENDERED),
     values: new Map([['description', 'Neat.'], ['environment', '- Ruby 4.1.0\n']]),
-    ecosystems: [new Ruby(workspace.repository, 'RubyGem')],
+    ecosystems: [new Ruby({ repository: workspace.repository, directory: 'RubyGem' })],
     add,
   }).merge(text);
 }

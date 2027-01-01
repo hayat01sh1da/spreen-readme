@@ -12,7 +12,7 @@ export abstract class Ecosystem {
   readonly #repository: Repository;
   readonly #directory: string;
 
-  constructor(repository: Repository, directory: string) {
+  constructor({ repository, directory }: { repository: Repository; directory: string }) {
     this.#repository = repository;
     this.#directory = directory;
   }
@@ -72,6 +72,6 @@ export abstract class Ecosystem {
 }
 
 /** `- Node.js 26.1.0`, or a placeholder. */
-export function versionLine(name: string, version: string): string {
+export function versionLine({ name, version }: { name: string; version: string }): string {
   return `- ${version ? `${name} ${version}` : placeholderFor(`state the ${name} version.`)}`;
 }
