@@ -80,7 +80,7 @@ What the repository does not say becomes a placeholder such as `_TODO: describe 
 What you wrote stays. Only these parts change:
 
 - the Ruby, Bundler, Python and Node.js versions in the Environment section
-- versions in package file names, such as `spreen-readme-0.1.0.gem`
+- versions in package file names, such as `spreen-readme-1.0.0.gem`
 - the badges of this repository's workflows: missing ones are added, and the ones of deleted workflows removed
 - placeholders, once the repository has the answer
 
