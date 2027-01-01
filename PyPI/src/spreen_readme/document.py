@@ -23,7 +23,7 @@ ALIASES = {
 }
 
 
-@dataclass
+@dataclass(kw_only=True)
 class Section:
     heading: str
     body: str
@@ -45,7 +45,7 @@ class Document:
             if not comment and re.match(r'\s*(?:```|~~~)', line):
                 fence = not fence
             if not comment and not fence and re.match(r'##\s', line):
-                self.sections.append(Section(line, ''))
+                self.sections.append(Section(heading=line, body=''))
             elif self.sections:
                 self.sections[-1].body += line
             else:

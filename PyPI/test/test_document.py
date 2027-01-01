@@ -15,7 +15,7 @@ def test_only_headings_outside_of_code_split_the_text() -> None:
 
 def test_links_follow_the_numbers() -> None:
     document = Document(TEXT)
-    document.sections.insert(0, Section('## Setup\n', '\n'))
+    document.sections.insert(0, Section(heading='## Setup\n', body='\n'))
     document.renumber(True)
 
     assert str(document) == TEXT \
