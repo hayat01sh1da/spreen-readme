@@ -31,7 +31,7 @@ module SpreenReadme
     # @rbs path: String
     # @rbs content: String
     # @rbs return: void
-    def write: (String path, String content) -> void
+    def write: (path: String, content: String) -> void
 
     # `owner/name` on GitHub, empty when the remote is somewhere else.
     # @rbs return: String

@@ -7,7 +7,7 @@ module SpreenReadme
     # @rbs repository: Repository
     # @rbs projects: Array[Project]
     # @rbs return: void
-    def initialize: (Repository repository, Array[Project] projects) -> void
+    def initialize: (repository: Repository, projects: Array[Project]) -> void
 
     # @rbs return: Hash[String, String]
     def root: () -> Hash[String, String]

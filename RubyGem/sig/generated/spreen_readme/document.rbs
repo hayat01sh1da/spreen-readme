@@ -8,8 +8,8 @@ module SpreenReadme
 
       attr_accessor body(): untyped
 
-      def self.new: (?untyped heading, ?untyped body) -> instance
-                  | (?heading: untyped, ?body: untyped) -> instance
+      def self.new: (?heading: untyped, ?body: untyped) -> instance
+                  | ({ ?heading: untyped, ?body: untyped }) -> instance
     end
 
     NUMBER: ::Regexp
@@ -29,12 +29,12 @@ module SpreenReadme
     # @rbs line: String
     # @rbs comment: bool
     # @rbs return: bool
-    def self.open_comment?: (String line, bool comment) -> bool
+    def self.open_comment?: (line: String, comment: bool) -> bool
 
     # @rbs preamble: String
     # @rbs sections: Array[untyped]
     # @rbs return: void
-    def initialize: (String preamble, Array[untyped] sections) -> void
+    def initialize: (preamble: String, sections: Array[untyped]) -> void
 
     # @rbs return: String
     def to_s: () -> String

@@ -9,7 +9,7 @@ module SpreenReadme
       # @rbs repository: Repository
       # @rbs directory: String
       # @rbs return: void
-      def initialize(repository, directory)
+      def initialize(repository:, directory:)
         @repository = repository
         @directory  = directory
       end

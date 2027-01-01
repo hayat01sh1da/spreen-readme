@@ -23,7 +23,7 @@ class ContentTest < RepositoryTest
   def test_a_directory_has_the_commands_of_its_language
     write(GEM)
     projects = SpreenReadme::Project.all(repository)
-    values   = SpreenReadme::Content.new(repository, projects).directory(projects.fetch(0))
+    values   = SpreenReadme::Content.new(repository:, projects:).directory(projects.fetch(0))
 
     assert_equal("- Ruby 4.1.0\n- Bundler 4.1.4\n", values['environment'])
     assert_equal("```command\n$ bundle exec rake\n```\n", values['test'])
@@ -33,6 +33,6 @@ class ContentTest < RepositoryTest
 
   # @rbs return: SpreenReadme::Content
   def content
-    SpreenReadme::Content.new(repository, SpreenReadme::Project.all(repository))
+    SpreenReadme::Content.new(repository:, projects: SpreenReadme::Project.all(repository))
   end
 end

@@ -15,16 +15,16 @@ module SpreenReadme
       found = Hash.new { |hash, key| hash[key] = [] } #: Hash[String, Array[Ecosystem::Base]]
       ECOSYSTEMS.each do |ecosystem|
         repository.directories_with(ecosystem::MANIFEST).each do |directory|
-          found[directory] << ecosystem.new(repository, directory)
+          found[directory] << ecosystem.new(repository:, directory:)
         end
       end
-      found.sort.map { |directory, ecosystems| new(directory, ecosystems) }
+      found.sort.map { |directory, ecosystems| new(directory:, ecosystems:) }
     end
 
     # @rbs directory: String
     # @rbs ecosystems: Array[Ecosystem::Base]
     # @rbs return: void
-    def initialize(directory, ecosystems)
+    def initialize(directory:, ecosystems:)
       @directory  = directory
       @ecosystems = ecosystems
     end

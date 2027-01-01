@@ -8,7 +8,7 @@ module SpreenReadme
       # @rbs repository: Repository
       # @rbs directory: String
       # @rbs return: void
-      def initialize: (Repository repository, String directory) -> void
+      def initialize: (repository: Repository, directory: String) -> void
 
       # @rbs return: String
       def language: () -> String

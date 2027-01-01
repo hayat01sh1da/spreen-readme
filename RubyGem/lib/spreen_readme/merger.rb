@@ -14,7 +14,7 @@ module SpreenReadme
     # @rbs ecosystems: Array[Ecosystem::Base] -- the ones the README is about
     # @rbs add: bool -- whether missing sections are added
     # @rbs return: void
-    def initialize(rendered, values, ecosystems, add:)
+    def initialize(rendered:, values:, ecosystems:, add:)
       @rendered   = rendered
       @values     = values
       @ecosystems = ecosystems
@@ -81,7 +81,7 @@ module SpreenReadme
       last      = position == document.sections.length
       separate(document) if last
       body = spaced(section.body, last:)
-      document.sections.insert(position, Document::Section.new(section.heading, body))
+      document.sections.insert(position, Document::Section.new(heading: section.heading, body:))
     end
 
     # Ends the text before a new last section with one empty line.

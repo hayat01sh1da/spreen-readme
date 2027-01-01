@@ -17,7 +17,7 @@ class DocumentTest < Minitest::Test
 
   def test_links_follow_the_numbers
     document = SpreenReadme::Document.parse(TEXT)
-    document.sections.unshift(SpreenReadme::Document::Section.new("## Setup\n", "\n"))
+    document.sections.unshift(SpreenReadme::Document::Section.new(heading: "## Setup\n", body: "\n"))
     document.renumber(true)
 
     assert_equal(TEXT.sub('## 1. ', "## 1. Setup\n\n## 2. ").sub('### 1-1', '### 2-1')

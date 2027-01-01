@@ -16,7 +16,7 @@ module SpreenReadme
     # @rbs directory: String
     # @rbs ecosystems: Array[Ecosystem::Base]
     # @rbs return: void
-    def initialize: (String directory, Array[Ecosystem::Base] ecosystems) -> void
+    def initialize: (directory: String, ecosystems: Array[Ecosystem::Base]) -> void
 
     # @rbs return: bool
     def root?: () -> bool

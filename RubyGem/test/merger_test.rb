@@ -29,7 +29,8 @@ class MergerTest < RepositoryTest
   # @rbs return: String
   def merge(text, add:)
     values = { 'description' => 'Neat.', 'environment' => "- Ruby 4.1.0\n" }
-    ruby   = SpreenReadme::Ecosystem::Ruby.new(repository, 'RubyGem')
-    SpreenReadme::Merger.new(SpreenReadme::Document.parse(RENDERED), values, [ruby], add:).merge(text)
+    ruby   = SpreenReadme::Ecosystem::Ruby.new(repository:, directory: 'RubyGem')
+    SpreenReadme::Merger.new(rendered: SpreenReadme::Document.parse(RENDERED), values:, ecosystems: [ruby],
+                             add:).merge(text)
   end
 end

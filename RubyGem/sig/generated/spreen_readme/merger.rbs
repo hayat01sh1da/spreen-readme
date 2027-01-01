@@ -13,7 +13,7 @@ module SpreenReadme
     # @rbs ecosystems: Array[Ecosystem::Base] -- the ones the README is about
     # @rbs add: bool -- whether missing sections are added
     # @rbs return: void
-    def initialize: (Document rendered, Hash[String, String] values, Array[Ecosystem::Base] ecosystems, add: bool) -> void
+    def initialize: (rendered: Document, values: Hash[String, String], ecosystems: Array[Ecosystem::Base], add: bool) -> void
 
     # @rbs text: String
     # @rbs return: String
